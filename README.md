@@ -39,9 +39,9 @@ jobs:
 
 ## Composite Actions
 
-| Action                     | Description                                     |
-| -------------------------- | ----------------------------------------------- |
-| `actions/apply-org-config` | Download org config if no local override exists |
+| Action                    | Description                                                |
+| ------------------------- | ---------------------------------------------------------- |
+| `actions/setup-toolchain` | mise runtimes + pnpm store cache + lockfile-pinned install |
 
 ## Automation
 
@@ -76,10 +76,10 @@ h13/dotfiles                      ← Dev environment + repo-init
        └─ configures → GitHub settings (branch protection, labels, alerts)
 
 h13/.github                       ← Reusable Workflows + shared config ★
-  ├─ ci-{node,go,php,terraform,markdown}.yml (reusable, SHA-pinned)
+  ├─ ci-{node,go,php,opentofu,terraform,markdown,zizmor}.yml (reusable, SHA-pinned)
   ├─ compliance-audit.yml (monthly)
   ├─ repo-sync.yml (dynamic sync to all repos)
-  └─ apply-org-config action
+  └─ setup-toolchain action
 
 h13/renovate-config               ← Shared Renovate preset
   ├─ default.json (config:best-practices + all stack rules, single preset)
