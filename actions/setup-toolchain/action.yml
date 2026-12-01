@@ -5,6 +5,12 @@ inputs:
   install:
     description: Run pnpm install --frozen-lockfile --ignore-scripts when pnpm-lock.yaml exists
     default: "true"
+  cache:
+    description: >-
+      Restore caches (mise installs, pnpm store). Set to "false" in privileged
+      jobs (release/publish paths) so they never consume a cache another run
+      could have seeded.
+    default: "true"
 
 runs:
   using: composite
@@ -13,15 +19,16 @@ runs:
       with:
         # renovate: datasource=github-releases depName=jdx/mise
         version: "2026.11.16"
+        cache: ${{ inputs.cache }}
 
     - name: Resolve pnpm store path
-      if: hashFiles('pnpm-lock.yaml') != ''
+      if: inputs.cache == 'true' && hashFiles('pnpm-lock.yaml') != ''
       id: pnpm-store
       shell: bash
       run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
 
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      if: hashFiles('pnpm-lock.yaml') != ''
+      if: inputs.cache == 'true' && hashFiles('pnpm-lock.yaml') != ''
       with:
         path: ${{ steps.pnpm-store.outputs.path }}
         key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
