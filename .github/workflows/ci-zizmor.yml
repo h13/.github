@@ -1,0 +1,30 @@
+name: CI (zizmor)
+
+on:
+  workflow_call:
+    inputs:
+      min-severity:
+        description: Minimum severity to report (informational/low/medium/high)
+        type: string
+        # medium by default so adopting repos are not blocked by the
+        # widespread low-severity findings (e.g. artipacked); tighten per repo.
+        default: medium
+
+permissions:
+  contents: read
+
+jobs:
+  zizmor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          # renovate: datasource=pypi depName=zizmor
+          version: "1.33.1"
+          advanced-security: "false"
+          annotations: "true"
+          min-severity: ${{ inputs.min-severity }}

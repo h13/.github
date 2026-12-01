@@ -76,7 +76,7 @@ h13/dotfiles                      ← Dev environment + repo-init
        └─ configures → GitHub settings (branch protection, labels, alerts)
 
 h13/.github                       ← Reusable Workflows + shared config ★
-  ├─ ci-{node,go,php,terraform,markdown}.yml (reusable, SHA-pinned)
+  ├─ ci-{node,go,php,opentofu,terraform,markdown,zizmor}.yml (reusable, SHA-pinned)
   ├─ compliance-audit.yml (monthly)
   ├─ repo-sync.yml (dynamic sync to all repos)
   └─ setup-toolchain action
