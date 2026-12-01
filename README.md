@@ -64,7 +64,7 @@ Org-wide defaults (applied to all repos without their own):
 ## Dependency Policy
 
 All repositories use **Renovate** exclusively for dependency management. Dependabot is not used.
-Shared presets are maintained in [h13/renovate-config](https://github.com/h13/renovate-config).
+The shared preset is maintained in [h13/renovate-config](https://github.com/h13/renovate-config).
 
 ## Ecosystem
 
@@ -81,8 +81,7 @@ h13/.github                       ← Reusable Workflows + shared config ★
   ├─ repo-sync.yml (dynamic sync to all repos)
   └─ apply-org-config action
 
-h13/renovate-config               ← Shared Renovate presets
-  ├─ default.json (config:best-practices)
-  ├─ node.json / go.json / php.json / terraform.json
-  └─ Stack-specific dependency rules
+h13/renovate-config               ← Shared Renovate preset
+  ├─ default.json (config:best-practices + all stack rules, single preset)
+  └─ resolved-config tests + daily canary against renovate@latest
 ```
