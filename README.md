@@ -34,8 +34,11 @@ jobs:
 
 ## Versioning
 
-- All workflow references use **SHA pinning** (no `@v1` tags)
-- SHA pins are auto-updated by **Renovate** (Dependabot is not used)
+- Every push to `main` is tagged and released automatically
+  ([release.yml](.github/workflows/release.yml)); the semver bump is derived
+  from the conventional commit types since the last tag
+- Consumers reference workflows/actions as `@<sha> # vX.Y.Z`; Renovate bumps
+  the pins against the tags (Dependabot is not used)
 
 ## Composite Actions
 
