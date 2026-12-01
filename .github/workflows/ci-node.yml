@@ -16,7 +16,7 @@ jobs:
 
       # Toolchain comes from the calling repository's .mise.toml — the single
       # source of truth for node/pnpm versions, kept fresh by Renovate.
-      - uses: h13/.github/actions/setup-toolchain@146f7b04b4bfbfd7bf935a30879f2ac18dfc4a57 # v1.2.0
+      - uses: h13/.github/actions/setup-toolchain@95520e9c5998f9f9462db3f0b4619587732599b9 # v2.1.0
 
       - run: pnpm run --if-present build
       - run: pnpm run --if-present lint

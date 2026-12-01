@@ -7,4 +7,4 @@ on:
 
 jobs:
   ci:
-    uses: h13/.github/.github/workflows/ci-go.yml@9b63cbc981ae430485fde9132712ac5c70ad2c34 # main
+    uses: h13/.github/.github/workflows/ci-go.yml@95520e9c5998f9f9462db3f0b4619587732599b9 # v2.1.0

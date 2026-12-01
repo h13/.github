@@ -28,10 +28,11 @@ jobs:
             echo "Applied org config: $CONFIG_FILE"
           fi
 
-      # node comes from the calling repository's .mise.toml — the single
-      # source of truth for tool versions, kept fresh by Renovate.
-      - uses: h13/.github/actions/setup-toolchain@146f7b04b4bfbfd7bf935a30879f2ac18dfc4a57 # v1.2.0
+      # node and markdownlint-cli2 come from the calling repository's
+      # .mise.toml ("npm:markdownlint-cli2" backend) — the single source of
+      # truth for tool versions, kept fresh by Renovate.
+      - uses: h13/.github/actions/setup-toolchain@95520e9c5998f9f9462db3f0b4619587732599b9 # v2.1.0
 
       - env:
           GLOB: ${{ inputs.glob }}
-        run: npx markdownlint-cli2 "$GLOB"
+        run: markdownlint-cli2 "$GLOB"

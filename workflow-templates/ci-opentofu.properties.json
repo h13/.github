@@ -1,0 +1,6 @@
+{
+  "name": "CI (OpenTofu)",
+  "description": "Validate and lint an OpenTofu project.",
+  "iconName": "opentofu",
+  "categories": ["OpenTofu", "CI"]
+}
