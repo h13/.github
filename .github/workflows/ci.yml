@@ -10,6 +10,7 @@ on:
       - "sync/**"
       - ".markdownlint-cli2.yaml"
       - ".mise.toml"
+      - "mise.lock"
   pull_request:
     paths:
       - ".github/workflows/**"
@@ -18,6 +19,7 @@ on:
       - "sync/**"
       - ".markdownlint-cli2.yaml"
       - ".mise.toml"
+      - "mise.lock"
 
 permissions:
   contents: read

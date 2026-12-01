@@ -72,6 +72,18 @@ jobs:
               fi
             fi
 
+            # Repos on mise-based shared CI must declare their toolchain in .mise.toml
+            if ! echo "$TREE" | grep -qE "^\.?mise\.toml$"; then
+              while read -r wf; do
+                [ -n "$wf" ] || continue
+                WF_CONTENT=$(gh api "repos/h13/$repo/contents/$wf" --jq '.content' 2>/dev/null | base64 -d || true)
+                if grep -qE "h13/\.github/(\.github/workflows/(ci-node|publish-node|ci-markdown|ci-opentofu|ci-terraform)\.yml|actions/setup-toolchain)" <<< "$WF_CONTENT"; then
+                  FINDINGS="${FINDINGS}\n  - [ ] Missing \`.mise.toml\` (mise-based shared CI needs it)"
+                  break
+                fi
+              done <<< "$(echo "$TREE" | grep -E "^\.github/workflows/.*\.ya?ml$" || true)"
+            fi
+
             if [ -n "$FINDINGS" ]; then
               REPORT="${REPORT}\n### $repo\n$FINDINGS\n"
               ISSUES_FOUND=$((ISSUES_FOUND + 1))
