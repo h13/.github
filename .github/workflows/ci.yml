@@ -9,6 +9,7 @@ on:
       - "profile/**"
       - "sync/**"
       - ".markdownlint-cli2.yaml"
+      - ".mise.toml"
   pull_request:
     paths:
       - ".github/workflows/**"
@@ -16,6 +17,7 @@ on:
       - "profile/**"
       - "sync/**"
       - ".markdownlint-cli2.yaml"
+      - ".mise.toml"
 
 permissions:
   contents: read

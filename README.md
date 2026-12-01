@@ -9,15 +9,33 @@ Default community health files, reusable workflows, and shared config for h13 re
 
 Call from any repo via `uses: h13/.github/.github/workflows/<name>@<sha>`:
 
-| Workflow           | Stack     | Inputs                                                                                | Steps                                       |
-| ------------------ | --------- | ------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `ci-node.yml`      | Node.js   | `node-version`                                                                        | npm ci (cached) → npm run lint → npm test   |
-| `ci-go.yml`        | Go        | —                                                                                     | go test -race → golangci-lint               |
-| `ci-php.yml`       | PHP       | `php-version`, `php-extensions`, `working-directory`, `composer-args`, `test-command` | composer install (cached) → composer test   |
-| `ci-terraform.yml` | Terraform | `terraform-version`                                                                   | terraform fmt/init/validate → tflint        |
-| `ci-markdown.yml`  | Markdown  | `glob`                                                                                | markdownlint-cli2 (org config auto-applied) |
+| Workflow           | Stack          | Inputs                                                                                | Steps                                             |
+| ------------------ | -------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `ci-node.yml`      | Node.js (pnpm) | —                                                                                     | pnpm install (cached) → build/lint/typecheck/test |
+| `publish-node.yml` | Node.js (pnpm) | —                                                                                     | build → test → pnpm publish (OIDC provenance)     |
+| `ci-go.yml`        | Go             | —                                                                                     | go test -race → golangci-lint                     |
+| `ci-php.yml`       | PHP            | `php-version`, `php-extensions`, `working-directory`, `composer-args`, `test-command` | composer install (cached) → composer test         |
+| `ci-terraform.yml` | Terraform      | `working-directory`                                                                   | terraform fmt/init/validate → tflint              |
+| `ci-opentofu.yml`  | OpenTofu       | —                                                                                     | tofu fmt/init/validate → tflint                   |
+| `ci-markdown.yml`  | Markdown       | `glob`                                                                                | markdownlint-cli2 (org config auto-applied)       |
+| `ci-zizmor.yml`    | GitHub Actions | `min-severity`                                                                        | zizmor static analysis of workflows               |
 
 All workflows enforce `permissions: { contents: read }` (least-privilege).
+
+### Toolchain policy
+
+Runtimes and CLIs come from the **calling repository's `.mise.toml`** via the
+`setup-toolchain` action — one source of truth shared by local dev and CI,
+kept fresh by Renovate. The exceptions are deliberate:
+
+- **Go** (`ci-go.yml`): `actions/setup-go` reads the version from `go.mod` and
+  ships module/build caching that mise does not provide
+- **PHP** (`ci-php.yml`): `shivammathur/setup-php` installs prebuilt binaries
+  and extensions; the mise PHP plugin compiles from source
+
+Repositories calling the mise-based workflows (`ci-node`, `publish-node`,
+`ci-terraform`, `ci-opentofu`, `ci-markdown`) must declare the required tools
+(`node`/`pnpm`, `terraform`/`tflint`, `opentofu`/`tflint`, …) in `.mise.toml`.
 
 ### Example
 
