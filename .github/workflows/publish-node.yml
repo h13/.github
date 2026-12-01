@@ -15,15 +15,20 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      # Toolchain comes from the calling repository's .mise.toml — the single
+      # source of truth for node/pnpm versions, kept fresh by Renovate.
+      # mise-action is used directly instead of the setup-toolchain action:
+      # this job publishes with elevated credentials, so it must not restore
+      # caches (cache poisoning of a release path). No registry-url/.npmrc
+      # setup is needed — publishing authenticates via OIDC trusted
+      # publishing (id-token: write).
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
-          # renovate: datasource=node-version depName=node
-          node-version: "26"
-          registry-url: https://registry.npmjs.org
+          # renovate: datasource=github-releases depName=jdx/mise
+          version: "2026.11.16"
+          cache: "false"
 
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm run build
       - run: pnpm test
       - run: pnpm publish --no-git-checks --access public --provenance
