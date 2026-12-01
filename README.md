@@ -15,8 +15,7 @@ Call from any repo via `uses: h13/.github/.github/workflows/<name>@<sha>`:
 | `publish-node.yml` | Node.js (pnpm) | —                                                                                     | build → test → pnpm publish (OIDC provenance)     |
 | `ci-go.yml`        | Go             | —                                                                                     | go test -race → golangci-lint                     |
 | `ci-php.yml`       | PHP            | `php-version`, `php-extensions`, `working-directory`, `composer-args`, `test-command` | composer install (cached) → composer test         |
-| `ci-terraform.yml` | Terraform      | `working-directory`                                                                   | terraform fmt/init/validate → tflint              |
-| `ci-opentofu.yml`  | OpenTofu       | —                                                                                     | tofu fmt/init/validate → tflint                   |
+| `ci-opentofu.yml`  | OpenTofu       | `working-directory`                                                                   | tofu fmt/init/validate → tflint                   |
 | `ci-markdown.yml`  | Markdown       | `glob`                                                                                | markdownlint-cli2 (org config auto-applied)       |
 | `ci-zizmor.yml`    | GitHub Actions | `min-severity`                                                                        | zizmor static analysis of workflows               |
 
@@ -34,8 +33,9 @@ kept fresh by Renovate. The exceptions are deliberate:
   and extensions; the mise PHP plugin compiles from source
 
 Repositories calling the mise-based workflows (`ci-node`, `publish-node`,
-`ci-terraform`, `ci-opentofu`, `ci-markdown`) must declare the required tools
-(`node`/`pnpm`, `terraform`/`tflint`, `opentofu`/`tflint`, …) in `.mise.toml`.
+`ci-opentofu`, `ci-markdown`) must declare the required tools (`node`/`pnpm`,
+`opentofu`/`tflint`, `npm:markdownlint-cli2`, …) in `.mise.toml`. IaC is
+standardised on OpenTofu; there is no Terraform workflow.
 
 ### Example
 
@@ -60,9 +60,9 @@ jobs:
 
 ## Composite Actions
 
-| Action                    | Description                                                |
-| ------------------------- | ---------------------------------------------------------- |
-| `actions/setup-toolchain` | mise runtimes + pnpm store cache + lockfile-pinned install |
+| Action                    | Description                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `actions/setup-toolchain` | mise runtimes + pnpm store cache + lockfile-pinned install; `cache: "false"` for privileged jobs |
 
 ## Automation
 
@@ -97,7 +97,7 @@ h13/dotfiles                      ← Dev environment + repo-init
        └─ configures → GitHub settings (branch protection, labels, alerts)
 
 h13/.github                       ← Reusable Workflows + shared config ★
-  ├─ ci-{node,go,php,opentofu,terraform,markdown,zizmor}.yml (reusable, SHA-pinned)
+  ├─ ci-{node,go,php,opentofu,markdown,zizmor}.yml (reusable, SHA-pinned)
   ├─ compliance-audit.yml (monthly)
   ├─ repo-sync.yml (dynamic sync to all repos)
   └─ setup-toolchain action

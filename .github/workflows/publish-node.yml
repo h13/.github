@@ -17,18 +17,14 @@ jobs:
 
       # Toolchain comes from the calling repository's .mise.toml — the single
       # source of truth for node/pnpm versions, kept fresh by Renovate.
-      # mise-action is used directly instead of the setup-toolchain action:
-      # this job publishes with elevated credentials, so it must not restore
-      # caches (cache poisoning of a release path). No registry-url/.npmrc
-      # setup is needed — publishing authenticates via OIDC trusted
-      # publishing (id-token: write).
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      # cache is off: this job publishes with elevated credentials, so it
+      # must not restore caches another run could have seeded (release-path
+      # cache poisoning). No registry-url/.npmrc setup is needed — publishing
+      # authenticates via OIDC trusted publishing (id-token: write).
+      - uses: h13/.github/actions/setup-toolchain@95520e9c5998f9f9462db3f0b4619587732599b9 # v2.1.0
         with:
-          # renovate: datasource=github-releases depName=jdx/mise
-          version: "2026.11.16"
           cache: "false"
 
-      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm run build
       - run: pnpm test
       - run: pnpm publish --no-git-checks --access public --provenance
