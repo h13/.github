@@ -17,13 +17,20 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: h13/.github/actions/apply-org-config@9b63cbc981ae430485fde9132712ac5c70ad2c34 # main
-        with:
-          config-file: .markdownlint-cli2.yaml
+      - name: Apply org markdownlint config if no local override
+        env:
+          CONFIG_FILE: .markdownlint-cli2.yaml
+        run: |
+          if [ ! -f "$CONFIG_FILE" ]; then
+            curl -fsSL "https://raw.githubusercontent.com/h13/.github/main/${CONFIG_FILE}" -o "$CONFIG_FILE"
+            echo "Applied org config: $CONFIG_FILE"
+          fi
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           # renovate: datasource=node-version depName=node
           node-version: "26"
 
-      - run: npx markdownlint-cli2 "${{ inputs.glob }}"
+      - env:
+          GLOB: ${{ inputs.glob }}
+        run: npx markdownlint-cli2 "$GLOB"
