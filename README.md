@@ -9,15 +9,16 @@ Default community health files, reusable workflows, and shared config for h13 re
 
 Call from any repo via `uses: h13/.github/.github/workflows/<name>@<sha>`:
 
-| Workflow           | Stack          | Inputs                                                                                | Steps                                             |
-| ------------------ | -------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `ci-node.yml`      | Node.js (pnpm) | —                                                                                     | pnpm install (cached) → build/lint/typecheck/test |
-| `publish-node.yml` | Node.js (pnpm) | —                                                                                     | build → test → pnpm publish (OIDC provenance)     |
-| `ci-go.yml`        | Go             | —                                                                                     | go test -race → golangci-lint                     |
-| `ci-php.yml`       | PHP            | `php-version`, `php-extensions`, `working-directory`, `composer-args`, `test-command` | composer install (cached) → composer test         |
-| `ci-opentofu.yml`  | OpenTofu       | `working-directory`                                                                   | tofu fmt/init/validate → tflint                   |
-| `ci-markdown.yml`  | Markdown       | `glob`                                                                                | markdownlint-cli2 (org config auto-applied)       |
-| `ci-zizmor.yml`    | GitHub Actions | `min-severity`                                                                        | zizmor static analysis of workflows               |
+| Workflow            | Stack          | Inputs                                                                                | Steps                                             |
+| ------------------- | -------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `ci-node.yml`       | Node.js (pnpm) | —                                                                                     | pnpm install (cached) → build/lint/typecheck/test |
+| `publish-node.yml`  | Node.js (pnpm) | —                                                                                     | build → test → pnpm publish (OIDC provenance)     |
+| `ci-go.yml`         | Go             | —                                                                                     | go test -race → golangci-lint                     |
+| `ci-php.yml`        | PHP            | `php-version`, `php-extensions`, `working-directory`, `composer-args`, `test-command` | composer install (cached) → composer test         |
+| `ci-opentofu.yml`   | OpenTofu       | `working-directory`                                                                   | tofu fmt/init/validate → tflint                   |
+| `ci-markdown.yml`   | Markdown       | `glob`                                                                                | markdownlint-cli2 (org config auto-applied)       |
+| `ci-zizmor.yml`     | GitHub Actions | `min-severity`                                                                        | zizmor static analysis of workflows               |
+| `ci-actionlint.yml` | GitHub Actions | —                                                                                     | actionlint syntax/expression check of workflows   |
 
 All workflows enforce `permissions: { contents: read }` (least-privilege).
 
@@ -97,7 +98,7 @@ h13/dotfiles                      ← Dev environment + repo-init
        └─ configures → GitHub settings (branch protection, labels, alerts)
 
 h13/.github                       ← Reusable Workflows + shared config ★
-  ├─ ci-{node,go,php,opentofu,markdown,zizmor}.yml (reusable, SHA-pinned)
+  ├─ ci-{node,go,php,opentofu,markdown,zizmor,actionlint}.yml (reusable, SHA-pinned)
   ├─ compliance-audit.yml (monthly)
   ├─ repo-sync.yml (dynamic sync to all repos)
   └─ setup-toolchain action
