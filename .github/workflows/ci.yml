@@ -1,29 +1,13 @@
 name: CI
 
+# No path filters: the jobs are cheap, the checks are required by the main
+# branch ruleset (a filtered-out required check would block the merge as
+# "Expected"), and test-markdown lints files (README.md, ...) that the old
+# filter did not cover.
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/**"
-      - "actions/**"
-      - "profile/**"
-      - "sync/**"
-      - ".markdownlint-cli2.yaml"
-      - ".mise.toml"
-      - "mise.lock"
-      - ".mise/**"
-      - "workflow-templates/**"
   pull_request:
-    paths:
-      - ".github/workflows/**"
-      - "actions/**"
-      - "profile/**"
-      - "sync/**"
-      - ".markdownlint-cli2.yaml"
-      - ".mise.toml"
-      - "mise.lock"
-      - ".mise/**"
-      - "workflow-templates/**"
 
 permissions:
   contents: read
@@ -34,13 +18,7 @@ concurrency:
 
 jobs:
   actionlint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: rhysd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca # v1.7.12
+    uses: ./.github/workflows/ci-actionlint.yml
 
   test-markdown:
     uses: ./.github/workflows/ci-markdown.yml
