@@ -7,4 +7,4 @@ on:
 
 jobs:
   ci:
-    uses: h13/.github/.github/workflows/ci-markdown.yml@95520e9c5998f9f9462db3f0b4619587732599b9 # v2.1.0
+    uses: h13/.github/.github/workflows/ci-markdown.yml@c807de1510e8d223f352555ddcbf6a1a78fe51eb # v3.1.0
