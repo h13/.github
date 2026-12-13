@@ -34,22 +34,22 @@ jobs:
               -q '.tree[].path' 2>/dev/null || echo "")
 
             # Check renovate.json (Renovate-only policy — no Dependabot)
-            if ! echo "$TREE" | grep -qx "renovate.json"; then
+            if ! grep -qx "renovate.json" <<< "$TREE"; then
               FINDINGS="${FINDINGS}\n  - [ ] Missing \`renovate.json\`"
             fi
 
             # Check CI workflow
-            if ! echo "$TREE" | grep -q "^\.github/workflows/"; then
+            if ! grep -q "^\.github/workflows/" <<< "$TREE"; then
               FINDINGS="${FINDINGS}\n  - [ ] No CI workflows found"
             fi
 
             # Check LICENSE
-            if ! echo "$TREE" | grep -qx "LICENSE"; then
+            if ! grep -qx "LICENSE" <<< "$TREE"; then
               FINDINGS="${FINDINGS}\n  - [ ] Missing \`LICENSE\`"
             fi
 
             # Check CODEOWNERS (any of the three standard locations)
-            if ! echo "$TREE" | grep -qE "^(CODEOWNERS|\.github/CODEOWNERS|docs/CODEOWNERS)$"; then
+            if ! grep -qE "^(CODEOWNERS|\.github/CODEOWNERS|docs/CODEOWNERS)$" <<< "$TREE"; then
               FINDINGS="${FINDINGS}\n  - [ ] Missing \`CODEOWNERS\`"
             fi
 
@@ -59,21 +59,21 @@ jobs:
             fi
 
             # Check oxlint config (TS/JS repos should have migrated)
-            if echo "$TREE" | grep -qE "\.(ts|tsx|js|jsx)$"; then
-              if ! echo "$TREE" | grep -qx ".oxlintrc.json"; then
+            if grep -qE "\.(ts|tsx|js|jsx)$" <<< "$TREE"; then
+              if ! grep -qx ".oxlintrc.json" <<< "$TREE"; then
                 FINDINGS="${FINDINGS}\n  - [ ] Missing \`.oxlintrc.json\` (oxlint migration)"
               fi
             fi
 
             # Check pnpm-workspace.yaml (pnpm 11 migration)
-            if echo "$TREE" | grep -qx "package.json"; then
-              if ! echo "$TREE" | grep -qx "pnpm-workspace.yaml"; then
+            if grep -qx "package.json" <<< "$TREE"; then
+              if ! grep -qx "pnpm-workspace.yaml" <<< "$TREE"; then
                 FINDINGS="${FINDINGS}\n  - [ ] Missing \`pnpm-workspace.yaml\` (pnpm 11 migration)"
               fi
             fi
 
             # Repos on mise-based shared CI must declare their toolchain in .mise.toml
-            if ! echo "$TREE" | grep -qE "^\.?mise\.toml$"; then
+            if ! grep -qE "^\.?mise\.toml$" <<< "$TREE"; then
               while read -r wf; do
                 [ -n "$wf" ] || continue
                 WF_CONTENT=$(gh api "repos/h13/$repo/contents/$wf" --jq '.content' 2>/dev/null | base64 -d || true)
